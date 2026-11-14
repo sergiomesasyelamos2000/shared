@@ -41,6 +41,8 @@ export interface ExerciseListItem {
   exerciseTips?: string[];
   variations?: string[];
   relatedExerciseIds?: string[];
+  /** Higher = more common in typical gym programming. */
+  popularity?: number;
   order?: number;
   supersetWith?: string;
   notes?: ExerciseNote[];
@@ -83,7 +85,13 @@ export interface SyncCatalogResponse {
 }
 
 export interface SearchExercisesQuery {
-  name: string;
+  name?: string;
+  /** Single equipment label, or comma-separated for OR matching. */
+  equipment?: string;
+  /** Single muscle / body-part label. */
+  muscle?: string;
+  /** Comma-separated muscle / body-part labels (OR). */
+  muscles?: string;
 }
 
 // Backward-compatible aliases (temporary during migration)
