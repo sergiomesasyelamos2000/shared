@@ -143,10 +143,31 @@ export interface ChatRequest {
     history?: ChatMessage[];
     userId?: string;
 }
+export type ChatProposedActionType = "add_diary_entries";
+/** Which plan days should receive a proposed food. */
+export type ChatPlanDaysTarget = number[] | "training" | "rest" | "all";
+export interface ChatDiaryFoodItem {
+    name: string;
+    mealType?: MealType;
+    quantity?: number;
+    unit?: string;
+    calories?: number | null;
+    proteins?: number | null;
+    carbs?: number | null;
+    fats?: number | null;
+    servingSize?: number | null;
+    /** Days in the active nutrition plan where this food fits (AI-chosen). */
+    planDays?: ChatPlanDaysTarget;
+}
+export interface ChatProposedAction {
+    type: ChatProposedActionType;
+    foods: ChatDiaryFoodItem[];
+}
 export interface ChatResponse {
     reply: string;
     provider: string;
     model: string;
+    proposedActions?: ChatProposedAction[];
 }
 export interface RecognizeFoodResponse {
     name: string;
@@ -369,11 +390,17 @@ export interface NutritionPlanMacroSnapshot {
     carbs: number;
     fat: number;
 }
+export interface NutritionPlanAiPreferences {
+    dietaryRestrictions?: string;
+    excludedFoods?: string;
+    additionalNotes?: string;
+}
 export interface NutritionPlanAiMetadata {
     provider: "gemini" | "groq";
     model: string;
     generatedAt: string;
     promptVersion: string;
+    preferences?: NutritionPlanAiPreferences;
 }
 export interface NutritionPlanData {
     version: 1;
