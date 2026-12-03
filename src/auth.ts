@@ -47,6 +47,15 @@ export interface ForgotPasswordResponse {
   message: string;
 }
 
+export interface VerifyPasswordResetRequest {
+  email: string;
+  code: string;
+}
+
+export interface VerifyPasswordResetResponse {
+  message: string;
+}
+
 export interface ResetPasswordRequest {
   email: string;
   code: string;
@@ -108,6 +117,8 @@ export type RefreshTokenRequestDto = RefreshTokenRequest;
 export type ForgotPasswordRequestDto = ForgotPasswordRequest;
 export type ForgotPasswordResponseDto = ForgotPasswordResponse;
 export type ResetPasswordRequestDto = ResetPasswordRequest;
+export type VerifyPasswordResetRequestDto = VerifyPasswordResetRequest;
+export type VerifyPasswordResetResponseDto = VerifyPasswordResetResponse;
 export type UpdateUserProfileDto = UpdateUserProfileRequest;
 export type GoogleAuthRequestDto = GoogleAuthCallbackRequest;
 export type GoogleLoginRequestDto = GoogleLoginRequest;
